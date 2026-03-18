@@ -1,16 +1,42 @@
+* {
+  box-sizing: border-box;
+}
+
 body {
   text-align: center;
+  margin: 0;
+  padding: 1rem;
+  min-height: 100vh;
+}
+
+h1 {
+  margin: 0.5rem 0;
+  font-size: clamp(1.5rem, 3.6vw, 2.5rem);
+}
+
+h2 {
+  margin: 0.25rem 0 1.25rem;
+  font-size: clamp(1rem, 2.6vw, 1.6rem);
 }
 
 .btn {
-  height: 200px;
-  width: 200px;
+  height: clamp(95px, 21vw, 200px);
+  width: clamp(95px, 21vw, 200px);
   border-radius: 20%;
-  border: 10px solid black;
-  margin: 2rem;
+  border: clamp(5px, 1vw, 10px) solid black;
+  margin: clamp(0.45rem, 1.8vw, 2rem);
+  display: grid;
+  place-items: center;
+  font-size: clamp(1rem, 2.3vw, 1.5rem);
 }
 
 .btn-container {
+  width: fit-content;
+  margin: 0 auto;
+}
+
+.line-one,
+.line-two {
   display: flex;
   justify-content: center;
 }
@@ -37,4 +63,15 @@ body {
 
 .userflash {
   background-color: green;
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 0.75rem;
+  }
+
+  .btn {
+    height: clamp(85px, 26vw, 120px);
+    width: clamp(85px, 26vw, 120px);
+  }
 }
